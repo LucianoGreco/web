@@ -20,8 +20,8 @@ export const contact = {
   phoneDisplay: '+54 260 433 1727',
   whatsapp: 'https://wa.me/5492604331727',
   location: 'San Rafael, Mendoza, Argentina',
-  github: 'https://github.com/TU-USUARIO',
-  linkedin: 'https://www.linkedin.com/in/TU-PERFIL',
+  github: 'https://github.com/LucianoGreco',
+  linkedin: 'https://www.linkedin.com/in/luchogrecodevelopers',
   cv: '/cv/Luciano_Greco_Desarrollador.pdf',
 }
 
