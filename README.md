@@ -63,20 +63,19 @@ Casi todo el contenido está centralizado en `src/data/content.ts`:
 
 ### Antes de publicar
 
-1. Reemplazar los placeholders de GitHub y LinkedIn en `src/data/content.ts`:
+1. Verificar que el CV exista en `public/cv/Luciano_Greco_Desarrollador.pdf`. Si se cambia el nombre, actualizar `contact.cv` en `content.ts`.
 
-   ```ts
-   github: 'https://github.com/TU-USUARIO',
-   linkedin: 'https://www.linkedin.com/in/TU-PERFIL',
-   ```
+2. Revisar email, teléfono y WhatsApp en `src/data/content.ts`.
 
-2. Verificar que el CV exista en `public/cv/Luciano_Greco_Desarrollador.pdf`. Si se cambia el nombre, actualizar `contact.cv` en `content.ts`.
+3. Si se cambia el dominio, actualizar `canonical`, `og:url`, `og:image`, `twitter:image` y JSON-LD en `index.html`, más la URL de `public/sitemap.xml` y la línea `Sitemap` de `public/robots.txt`.
 
-3. Revisar email, teléfono y WhatsApp en `src/data/content.ts`.
+4. Si se cambia el nombre o la propuesta principal, regenerar `public/og-image.png` para que coincida con la portada.
 
-4. Cuando exista dominio propio, agregar en `index.html` las etiquetas `canonical` y `og:url`, y convertir `og:image` / `twitter:image` a URLs absolutas. Actualizar `robots.txt` si se agrega un sitemap.
+### Producción
 
-5. Si se cambia el nombre o la propuesta principal, regenerar `public/og-image.png` para que coincida con la portada.
+- Sitio: https://luciano.ferreluc.ar
+- GitHub: https://github.com/LucianoGreco/web
+- Deploy: `vercel deploy --prod`
 
 ## Deploy
 
