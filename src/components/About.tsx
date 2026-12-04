@@ -7,7 +7,12 @@ import {
   Sparkles,
   Target,
 } from 'lucide-react'
-import { contact, principles, type PrincipleIcon } from '../data/content'
+import {
+  contact,
+  mailtoLink,
+  principles,
+  type PrincipleIcon,
+} from '../data/content'
 import { Reveal } from './Reveal'
 import { SectionHeading } from './SectionHeading'
 
@@ -47,10 +52,11 @@ const facts = [
 
 export function About() {
   return (
-    <section className="section" id="sobre-mi">
+    <section className="section" id="sobre-mi" aria-labelledby="sobre-mi-title" tabIndex={-1}>
       <div className="container">
         <Reveal>
           <SectionHeading
+            id="sobre-mi-title"
             index="01"
             eyebrow="Sobre mí"
             title="De la ferretería al código en producción."
@@ -83,8 +89,8 @@ export function About() {
             <p>
               Hoy busco mi próxima oportunidad como{' '}
               <strong>Desarrollador Full Stack, Backend Java o Frontend
-              React</strong>, en modalidad remota, híbrida o presencial en
-              Mendoza.
+              React</strong>, y sigo tomando proyectos freelance. Modalidad
+              remota, híbrida o presencial en Mendoza.
             </p>
           </Reveal>
 
@@ -123,7 +129,7 @@ export function About() {
         <Reveal delay={120}>
           <p className="about__note">
             Contacto directo:{' '}
-            <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            <a href={mailtoLink()}>{contact.email}</a>
           </p>
         </Reveal>
       </div>

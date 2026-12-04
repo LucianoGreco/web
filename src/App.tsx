@@ -1,4 +1,5 @@
 import { About } from './components/About'
+import { BackToTop } from './components/BackToTop'
 import { Contact } from './components/Contact'
 import { Education } from './components/Education'
 import { Experience } from './components/Experience'
@@ -16,7 +17,7 @@ function App() {
       </a>
       <div className="site-bg" aria-hidden="true" />
       <Navbar />
-      <main id="contenido">
+      <main id="contenido" tabIndex={-1}>
         <Hero />
         <About />
         <Projects />
@@ -26,6 +27,7 @@ function App() {
         <Contact />
       </main>
       <Footer />
+      <BackToTop />
     </>
   )
 }

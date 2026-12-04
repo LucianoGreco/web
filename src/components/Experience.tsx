@@ -5,10 +5,16 @@ import { SectionHeading } from './SectionHeading'
 
 export function Experience() {
   return (
-    <section className="section" id="experiencia">
+    <section
+      className="section"
+      id="experiencia"
+      aria-labelledby="experiencia-title"
+      tabIndex={-1}
+    >
       <div className="container">
         <Reveal>
           <SectionHeading
+            id="experiencia-title"
             index="04"
             eyebrow="Experiencia"
             title="Donde aprendí a resolver."

@@ -6,7 +6,7 @@ import {
   Sparkles,
   Terminal,
 } from 'lucide-react'
-import { contact, heroStats } from '../data/content'
+import { contact, heroStats, portrait } from '../data/content'
 import { GithubIcon, LinkedinIcon } from './BrandIcon'
 
 type CodeToken = {
@@ -76,15 +76,15 @@ const codeLines: CodeToken[][] = [
 
 export function Hero() {
   return (
-    <section className="hero" id="inicio">
+    <section className="hero" id="inicio" aria-labelledby="inicio-title" tabIndex={-1}>
       <div className="container">
         <div className="hero__grid">
           <div className="hero__content">
             <p className="hero__badge">
-              <span className="status-dot" />
-              Disponible para nuevos proyectos
+              <span className="status-dot" aria-hidden="true" />
+              {contact.availability}
             </p>
-            <h1>
+            <h1 id="inicio-title">
               <span className="hero__line">
                 <span className="gradient-text">Construyo software</span>
               </span>
@@ -140,7 +140,15 @@ export function Hero() {
           </div>
 
           <div className="hero__visual">
-            <div className="code-card">
+            <figure className="hero__portrait">
+              <img
+                src={portrait.src}
+                alt={portrait.alt}
+                width={portrait.width}
+                height={portrait.height}
+              />
+            </figure>
+            <div className="code-card" aria-hidden="true">
               <div className="code-card__bar">
                 <span className="code-card__dots">
                   <i />
@@ -175,14 +183,6 @@ export function Hero() {
                   En producción: ferreluc.ar · lucia.ferreluc.ar
                 </span>
               </div>
-            </div>
-            <div className="hero__float hero__float--top">
-              <strong>+4 años</strong>
-              <span>llevando ideas a producción</span>
-            </div>
-            <div className="hero__float hero__float--bottom">
-              <strong>1.568 hs</strong>
-              <span>Certified Tech Developer</span>
             </div>
           </div>
         </div>

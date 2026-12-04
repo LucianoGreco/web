@@ -22,10 +22,16 @@ const skillIcons: Record<SkillIcon, LucideIcon> = {
 
 export function Skills() {
   return (
-    <section className="section" id="habilidades">
+    <section
+      className="section"
+      id="habilidades"
+      aria-labelledby="habilidades-title"
+      tabIndex={-1}
+    >
       <div className="container">
         <Reveal>
           <SectionHeading
+            id="habilidades-title"
             index="03"
             eyebrow="Habilidades"
             title="Tecnologías con las que construyo."

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 
 type SectionHeadingProps = {
+  id?: string
   index: string
   eyebrow: string
   title: ReactNode
@@ -8,6 +9,7 @@ type SectionHeadingProps = {
 }
 
 export function SectionHeading({
+  id,
   index,
   eyebrow,
   title,
@@ -19,7 +21,7 @@ export function SectionHeading({
         <span>{index}</span>
         {eyebrow}
       </p>
-      <h2>{title}</h2>
+      <h2 id={id}>{title}</h2>
       {description ? <p className="section-desc">{description}</p> : null}
     </div>
   )

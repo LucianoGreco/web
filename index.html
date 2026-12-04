@@ -1,11 +1,21 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-AR">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#060a0f" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <style>
+      html,
+      body {
+        background: #060a0f;
+        color: #c9d5e3;
+        margin: 0;
+      }
+    </style>
     <link rel="canonical" href="https://luciano.ferreluc.ar/" />
     <title>Luciano Greco — Desarrollador Full Stack</title>
     <meta
@@ -19,6 +29,7 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content="Luciano Greco — Portafolio" />
     <meta property="og:url" content="https://luciano.ferreluc.ar/" />
     <meta
       property="og:title"
@@ -29,6 +40,12 @@
       content="Construyo software que funciona en producción. React, Next.js, Python, FastAPI, Java y automatización con IA."
     />
     <meta property="og:image" content="https://luciano.ferreluc.ar/og-image.png" />
+    <meta
+      property="og:image:alt"
+      content="Luciano Greco, desarrollador Full Stack en San Rafael, Mendoza"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
@@ -39,13 +56,19 @@
       content="Construyo software que funciona en producción. React, Next.js, Python, FastAPI, Java y automatización con IA."
     />
     <meta name="twitter:image" content="https://luciano.ferreluc.ar/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Luciano Greco, desarrollador Full Stack en San Rafael, Mendoza"
+    />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Luciano Gabriel Greco",
         "jobTitle": "Desarrollador Full Stack",
+        "description": "Desarrollador Full Stack en San Rafael, Mendoza. Construye aplicaciones web y productos con IA en producción con React, Next.js, Python, FastAPI, Java y Spring Boot.",
         "url": "https://luciano.ferreluc.ar/",
+        "image": "https://luciano.ferreluc.ar/og-image.png",
         "email": "grecolucianogabriel@gmail.com",
         "sameAs": [
           "https://github.com/LucianoGreco",
@@ -75,9 +98,62 @@
         }
       }
     </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Luciano Greco — Portafolio",
+        "url": "https://luciano.ferreluc.ar/",
+        "inLanguage": "es-AR",
+        "author": {
+          "@type": "Person",
+          "name": "Luciano Gabriel Greco",
+          "url": "https://luciano.ferreluc.ar/"
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <div
+        style="
+          max-width: 640px;
+          margin: 64px auto;
+          padding: 24px;
+          font-family: system-ui, sans-serif;
+          line-height: 1.6;
+          color: #c9d5e3;
+        "
+      >
+        <h1 style="color: #f1f6fb; font-size: 1.6rem">
+          Luciano Greco — Desarrollador Full Stack
+        </h1>
+        <p>
+          Este portafolio usa JavaScript para mostrar la experiencia completa.
+          Podés contactarme directamente:
+        </p>
+        <p>
+          <a style="color: #5eead4" href="mailto:grecolucianogabriel@gmail.com"
+            >grecolucianogabriel@gmail.com</a
+          >
+          ·
+          <a
+            style="color: #5eead4"
+            href="https://www.linkedin.com/in/luchogrecodevelopers"
+            >LinkedIn</a
+          >
+          ·
+          <a style="color: #5eead4" href="https://github.com/LucianoGreco"
+            >GitHub</a
+          >
+          ·
+          <a style="color: #5eead4" href="/cv/Luciano_Greco_Desarrollador.pdf"
+            >Descargar CV</a
+          >
+        </p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

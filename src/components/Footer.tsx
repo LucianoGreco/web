@@ -1,5 +1,11 @@
-import { contact, navItems } from '../data/content'
-import { GithubIcon, LinkedinIcon } from './BrandIcon'
+import { Mail } from 'lucide-react'
+import {
+  contact,
+  mailtoLink,
+  navItems,
+  whatsappLink,
+} from '../data/content'
+import { GithubIcon, LinkedinIcon, WhatsappIcon } from './BrandIcon'
 
 const currentYear = new Date().getFullYear()
 
@@ -12,7 +18,7 @@ export function Footer() {
             <span className="brand__mark">LG</span>
             <div>
               <strong>Luciano Greco</strong>
-              <span>Desarrollador Full Stack</span>
+              <span>{contact.role}</span>
             </div>
           </div>
 
@@ -41,8 +47,16 @@ export function Footer() {
             >
               <LinkedinIcon size={17} />
             </a>
-            <a href={`mailto:${contact.email}`} aria-label="Email">
-              @
+            <a
+              href={whatsappLink()}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="WhatsApp"
+            >
+              <WhatsappIcon size={17} />
+            </a>
+            <a href={mailtoLink()} aria-label="Enviar email">
+              <Mail size={17} />
             </a>
           </div>
         </div>

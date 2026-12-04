@@ -46,6 +46,7 @@ src/
 public/
   certificaciones/  Imágenes de certificados
   cv/               CV en PDF y DOCX
+  luciano-greco.jpg Retrato de portada
   favicon.svg
   og-image.png
   apple-touch-icon.png
@@ -58,6 +59,7 @@ index.html          Metadatos SEO, Open Graph y JSON-LD
 Casi todo el contenido está centralizado en `src/data/content.ts`:
 
 - Datos de perfil y contacto.
+- Foto de portada (ruta, alt y dimensiones).
 - Proyectos, skills, experiencia, formación y certificaciones.
 - Enlaces de GitHub, LinkedIn y CV.
 

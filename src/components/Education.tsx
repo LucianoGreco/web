@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Award, ExternalLink, GraduationCap, X } from 'lucide-react'
 import {
   certifications,
@@ -15,17 +15,55 @@ function CertificateModal({
   cert: Certification
   onClose: () => void
 }) {
+  const panelRef = useRef<HTMLDivElement>(null)
+  const previousFocus = useRef<HTMLElement | null>(null)
+
   useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose()
+    previousFocus.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        onClose()
+        return
+      }
+
+      if (event.key !== 'Tab' || !panelRef.current) return
+
+      const focusable = Array.from(
+        panelRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      )
+      if (focusable.length === 0) return
+
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      const activeElement = document.activeElement
+
+      if (event.shiftKey && activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
     }
+
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    document.addEventListener('keydown', onKey)
+    document.addEventListener('keydown', onKeyDown)
+    panelRef.current
+      ?.querySelector<HTMLElement>('.modal__close')
+      ?.focus()
 
     return () => {
       document.body.style.overflow = previousOverflow
-      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('keydown', onKeyDown)
+      previousFocus.current?.focus()
     }
   }, [onClose])
 
@@ -35,23 +73,27 @@ function CertificateModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="cert-title"
+      aria-describedby="cert-details"
       onClick={onClose}
     >
-      <div className="modal__panel" onClick={(event) => event.stopPropagation()}>
+      <div
+        ref={panelRef}
+        className="modal__panel"
+        onClick={(event) => event.stopPropagation()}
+      >
         <button
           className="modal__close"
           type="button"
           onClick={onClose}
           aria-label="Cerrar certificado"
-          autoFocus
         >
           <X size={20} />
         </button>
-        <img src={cert.image} alt={cert.alt} />
+        <img src={cert.image} alt={cert.alt} decoding="async" />
         <div className="modal__info">
           <div>
             <h3 id="cert-title">{cert.title}</h3>
-            <p>
+            <p id="cert-details">
               {cert.org} · {cert.date} · {cert.detail}
             </p>
           </div>
@@ -60,6 +102,7 @@ function CertificateModal({
             href={cert.image}
             target="_blank"
             rel="noreferrer"
+            aria-label={`Abrir imagen del certificado ${cert.title} en una pestaña nueva`}
           >
             Abrir imagen
             <ExternalLink size={15} />
@@ -75,10 +118,11 @@ export function Education() {
   const closeModal = useCallback(() => setActiveCert(null), [])
 
   return (
-    <section className="section" id="formacion">
+    <section className="section" id="formacion" aria-labelledby="formacion-title" tabIndex={-1}>
       <div className="container">
         <Reveal>
           <SectionHeading
+            id="formacion-title"
             index="05"
             eyebrow="Formación"
             title="Base técnica, certificada."

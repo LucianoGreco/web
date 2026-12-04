@@ -1,32 +1,49 @@
-import { useState } from 'react'
-import { ArrowUpRight, Check, Clock, Copy, Mail, MapPin } from 'lucide-react'
-import { contact } from '../data/content'
+import { useEffect, useRef, useState } from 'react'
+import {
+  ArrowUpRight,
+  Check,
+  Clock,
+  Copy,
+  Download,
+  FileText,
+  Mail,
+  MapPin,
+} from 'lucide-react'
+import { contact, mailtoLink, whatsappLink } from '../data/content'
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from './BrandIcon'
 import { Reveal } from './Reveal'
 import { SectionHeading } from './SectionHeading'
 
-const whatsappLink = `${contact.whatsapp}?text=${encodeURIComponent(
-  'Hola Luciano, vi tu portfolio y me gustaría contactarte.',
-)}`
+const whatsappMessageLink = whatsappLink()
 
 export function Contact() {
   const [copied, setCopied] = useState(false)
+  const copiedTimeout = useRef<number | null>(null)
+
+  useEffect(
+    () => () => {
+      if (copiedTimeout.current) window.clearTimeout(copiedTimeout.current)
+    },
+    [],
+  )
 
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(contact.email)
       setCopied(true)
-      window.setTimeout(() => setCopied(false), 2000)
+      if (copiedTimeout.current) window.clearTimeout(copiedTimeout.current)
+      copiedTimeout.current = window.setTimeout(() => setCopied(false), 2400)
     } catch {
-      window.location.href = `mailto:${contact.email}`
+      window.location.href = mailtoLink()
     }
   }
 
   return (
-    <section className="section" id="contacto">
+    <section className="section" id="contacto" aria-labelledby="contacto-title" tabIndex={-1}>
       <div className="container">
         <Reveal>
           <SectionHeading
+            id="contacto-title"
             index="06"
             eyebrow="Contacto"
             title={
@@ -35,7 +52,7 @@ export function Contact() {
                 <span className="gradient-text">juntos</span>?
               </>
             }
-            description="Estoy disponible para roles Full Stack, Backend o Frontend. Trabajo remoto, híbrido o presencial en San Rafael y Mendoza."
+            description="Estoy disponible para roles Full Stack, Backend o Frontend y para proyectos freelance. Trabajo remoto, híbrido o presencial en San Rafael y Mendoza."
           />
         </Reveal>
 
@@ -43,8 +60,8 @@ export function Contact() {
           <div className="contact-panel">
             <div className="contact-panel__main">
               <p className="contact-panel__kicker">
-                <span className="status-dot" />
-                Disponible para trabajar
+                <span className="status-dot" aria-hidden="true" />
+                {contact.availability}
               </p>
               <h3>Hablemos de tu próximo proyecto o equipo.</h3>
               <p>
@@ -55,14 +72,14 @@ export function Contact() {
               <div className="contact-panel__actions">
                 <a
                   className="btn btn--primary"
-                  href={`mailto:${contact.email}`}
+                  href={mailtoLink('Contacto desde tu portfolio')}
                 >
                   <Mail size={18} />
                   Escribime
                 </a>
                 <a
                   className="btn btn--ghost"
-                  href={whatsappLink}
+                  href={whatsappMessageLink}
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -84,26 +101,33 @@ export function Contact() {
 
             <div className="contact-panel__details">
               <button
-                className="contact-item contact-item--button"
+                className={`contact-item contact-item--button${copied ? ' is-copied' : ''}`}
                 type="button"
                 onClick={copyEmail}
-                aria-label={copied ? 'Email copiado' : 'Copiar email'}
+                aria-label={
+                  copied
+                    ? 'Email copiado al portapapeles'
+                    : `Copiar email ${contact.email}`
+                }
               >
                 <span className="contact-item__icon">
                   <Mail size={18} />
                 </span>
                 <span>
-                  <small>Email</small>
+                  <small>{copied ? 'Copiado' : 'Email'}</small>
                   <strong>{contact.email}</strong>
                 </span>
                 <span className="contact-item__action">
                   {copied ? <Check size={16} /> : <Copy size={16} />}
                 </span>
               </button>
+              <span className="sr-only" role="status" aria-live="polite">
+                {copied ? 'Email copiado al portapapeles' : ''}
+              </span>
 
               <a
                 className="contact-item"
-                href={whatsappLink}
+                href={whatsappMessageLink}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -116,6 +140,19 @@ export function Contact() {
                 </span>
                 <span className="contact-item__action">
                   <ArrowUpRight size={16} />
+                </span>
+              </a>
+
+              <a className="contact-item" href={contact.cv} download>
+                <span className="contact-item__icon">
+                  <FileText size={18} />
+                </span>
+                <span>
+                  <small>CV</small>
+                  <strong>Descargar en PDF</strong>
+                </span>
+                <span className="contact-item__action">
+                  <Download size={16} />
                 </span>
               </a>
 

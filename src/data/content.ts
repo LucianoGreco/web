@@ -16,6 +16,7 @@ export const contact = {
   name: 'Luciano Gabriel Greco',
   displayName: 'Luciano Greco',
   role: 'Desarrollador Full Stack',
+  availability: 'Disponible para roles y proyectos',
   email: 'grecolucianogabriel@gmail.com',
   phoneDisplay: '+54 260 433 1727',
   whatsapp: 'https://wa.me/5492604331727',
@@ -25,12 +26,36 @@ export const contact = {
   cv: '/cv/Luciano_Greco_Desarrollador.pdf',
 }
 
+export function mailtoLink(subject = 'Contacto desde el portfolio') {
+  return `mailto:${contact.email}?subject=${encodeURIComponent(subject)}`
+}
+
+export function whatsappLink(
+  message = 'Hola Luciano, vi tu portfolio y me gustaría contactarte.',
+) {
+  return `${contact.whatsapp}?text=${encodeURIComponent(message)}`
+}
+
 export const heroStats = [
   { value: '+4', label: 'años como desarrollador' },
   { value: '1.568', label: 'horas de formación' },
-  { value: '2', label: 'productos en producción' },
+  { value: '6', label: 'proyectos publicados' },
   { value: '500+', label: 'suites de tests en LucIA' },
 ]
+
+export type Portrait = {
+  src: string
+  alt: string
+  width: number
+  height: number
+}
+
+export const portrait: Portrait = {
+  src: '/luciano-greco.jpg',
+  alt: 'Luciano Greco, desarrollador Full Stack',
+  width: 1086,
+  height: 1448,
+}
 
 export type PrincipleIcon = 'target' | 'layers' | 'sparkles'
 
@@ -148,6 +173,8 @@ export type ProjectVisual =
   | 'ferreluc'
   | 'kos'
   | 'megamadera'
+  | 'barberia'
+  | 'inmobiliaria'
   | 'cafeteria'
 
 export type ProjectLink = {
@@ -156,17 +183,23 @@ export type ProjectLink = {
   kind: 'live' | 'repo'
 }
 
+export type ProjectStatusTone = 'live' | 'wip' | 'soon'
+
 export type Project = {
   id: string
   name: string
   domain?: string
   category: string
   status?: string
+  statusTone?: ProjectStatusTone
   description: string
   highlights: string[]
   stack: string[]
   metrics?: { value: string; label: string }[]
   links: ProjectLink[]
+  note?: string
+  noteCta?: { label: string; href: string }
+  preview?: string
   visual: ProjectVisual
   featured?: boolean
   flip?: boolean
@@ -179,6 +212,7 @@ export const projects: Project[] = [
     domain: 'lucia.ferreluc.ar',
     category: 'Proyecto propio · IA aplicada',
     status: 'En producción',
+    statusTone: 'live',
     description:
       'Plataforma multi-tenant de agentes de IA que automatiza el e-commerce de Ferreluc: catálogo, stock, precios, atención al cliente y marketing. Diseñada y desarrollada de punta a punta.',
     highlights: [
@@ -207,6 +241,8 @@ export const projects: Project[] = [
     links: [
       { label: 'Ver LucIA', href: 'https://lucia.ferreluc.ar/', kind: 'live' },
     ],
+    note: 'Acceso restringido: solo usuarios autorizados.',
+    noteCta: { label: 'Pedir una demo', href: mailtoLink('Demo de LucIA') },
     visual: 'lucia',
     featured: true,
   },
@@ -216,6 +252,7 @@ export const projects: Project[] = [
     domain: 'ferreluc.ar',
     category: 'Cliente real · E-commerce',
     status: 'En producción',
+    statusTone: 'live',
     description:
       'Sitio institucional y tienda online de Ferretería Ferreluc. Diseñado, desarrollado y mantenido de punta a punta, con integración al catálogo y stock de LucIA.',
     highlights: [
@@ -236,45 +273,117 @@ export const projects: Project[] = [
     links: [
       { label: 'Visitar ferreluc.ar', href: 'https://ferreluc.ar/', kind: 'live' },
     ],
+    preview: '/proyectos/ferreluc.jpg',
     visual: 'ferreluc',
     featured: true,
     flip: true,
   },
   {
     id: 'kos',
-    name: 'Kos',
-    category: 'Aplicación web',
-    status: 'Pendiente de publicación',
+    name: 'KOS Coffee Sport',
+    domain: 'landing-qpi3.vercel.app',
+    category: 'Cliente · Landing + catálogo',
+    status: 'En producción',
+    statusTone: 'live',
     description:
-      'Aplicación web desarrollada de punta a punta, desde la interfaz hasta el backend. Próximamente disponible.',
+      'Sitio para KOS Coffee Sport, el café de ciclistas de San Rafael: manifiesto de marca, servicios, espacio comunitario y catálogo de equipamiento con consultas por WhatsApp.',
     highlights: [
-      'Desarrollo full stack completo.',
-      'Repositorio pendiente de publicación.',
+      'Landing con identidad de marca, secciones de servicios y comunidad.',
+      'Catálogo de equipamiento y productos con consulta directa por WhatsApp.',
+      'Publicado en Vercel y adaptado a mobile.',
     ],
-    stack: ['Frontend', 'Backend'],
-    links: [],
+    stack: ['Landing page', 'Catálogo', 'WhatsApp', 'Vercel'],
+    links: [
+      {
+        label: 'Visitar KOS Coffee Sport',
+        href: 'https://landing-qpi3.vercel.app/',
+        kind: 'live',
+      },
+    ],
+    preview: '/proyectos/kos.jpg',
     visual: 'kos',
   },
   {
     id: 'megamadera',
     name: 'Megamadera',
-    category: 'Sitio web · Comercio',
-    status: 'Pendiente de hosteo',
+    domain: 'frontend-megamadera.vercel.app',
+    category: 'Cliente · Comercio',
+    status: 'Frontend online',
+    statusTone: 'wip',
     description:
-      'Sitio web con frontend y backend para un comercio de melaminas MDF, vinilos decorativos y productos para la construcción.',
+      'Sitio para un comercio de melaminas MDF, vinilos decorativos y productos para la construcción. El frontend ya está publicado; la integración con el backend está en curso.',
     highlights: [
-      'Frontend y backend desarrollados a medida.',
-      'Pendiente de hosteo y publicación.',
+      'Frontend desarrollado a medida y desplegado en Vercel.',
+      'Catálogo orientado a mostrador y consultas de productos.',
+      'Integración con backend pendiente de publicación.',
     ],
-    stack: ['Frontend', 'Backend'],
-    links: [],
+    stack: ['Frontend', 'Backend', 'Vercel'],
+    links: [
+      {
+        label: 'Ver frontend MegaMadera',
+        href: 'https://frontend-megamadera.vercel.app/',
+        kind: 'live',
+      },
+    ],
+    preview: '/proyectos/megamadera.jpg',
     visual: 'megamadera',
+  },
+  {
+    id: 'barberia',
+    name: 'Barbería Pablo Joel Mederos',
+    domain: 'poly-barberia.vercel.app',
+    category: 'Cliente · Landing + reservas',
+    status: 'En producción',
+    statusTone: 'live',
+    description:
+      'Landing para barbero profesional en San Rafael: servicios y precios, galería de trabajos, testimonios, ubicación y reserva de turnos con confirmación por WhatsApp.',
+    highlights: [
+      'Reserva de turnos por servicio, fecha y horario con envío a WhatsApp.',
+      'Galería de trabajos, servicios, testimonios y ubicación.',
+      'Diseño responsive con foco en conversión local.',
+    ],
+    stack: ['Landing page', 'Reservas', 'WhatsApp', 'Vercel'],
+    links: [
+      {
+        label: 'Visitar la barbería',
+        href: 'https://poly-barberia.vercel.app/',
+        kind: 'live',
+      },
+    ],
+    preview: '/proyectos/barberia.jpg',
+    visual: 'barberia',
+  },
+  {
+    id: 'inmobiliaria',
+    name: 'Jacobo Ortiz Inmobiliaria',
+    domain: 'innmobiliaria-jacobo-ortiz-oxn6.vercel.app',
+    category: 'Cliente · Sitio inmobiliario',
+    status: 'En producción',
+    statusTone: 'live',
+    description:
+      'Sitio para Jacobo Ortiz Desarrollos Inmobiliarios, empresa familiar de San Rafael: propiedades y vehículos con filtros, servicios, ubicación y consultas por WhatsApp.',
+    highlights: [
+      'Buscador de propiedades por operación, tipo, precio y ambientes.',
+      'Secciones de vehículos, servicios, tasaciones y administración.',
+      'Consultas y publicación de inmuebles derivadas a WhatsApp.',
+    ],
+    stack: ['Sitio web', 'Catálogo', 'Filtros', 'WhatsApp', 'Vercel'],
+    links: [
+      {
+        label: 'Visitar Jacobo Ortiz',
+        href: 'https://innmobiliaria-jacobo-ortiz-oxn6.vercel.app/',
+        kind: 'live',
+      },
+    ],
+    preview: '/proyectos/inmobiliaria.jpg',
+    visual: 'inmobiliaria',
   },
   {
     id: 'cafeteria',
     name: 'Landing para cafetería',
     category: 'Landing page',
     status: 'Pendiente de publicación',
+    statusTone: 'soon',
     description:
       'Landing page para una cafetería, con diseño y desarrollo frontend orientado a presentar el local y sus productos.',
     highlights: ['Diseño responsive y enfoque visual.', 'Desarrollo frontend a medida.'],
@@ -294,7 +403,7 @@ export const experience = [
     bullets: [
       'Desarrollé ferreluc.ar, sitio institucional y tienda online en producción para Ferretería Ferreluc.',
       'Creé LucIA, plataforma multi-tenant de agentes de IA que automatiza catálogo, stock, atención al cliente y marketing.',
-      'Desarrollé Kos y Megamadera, aplicaciones web con frontend y backend de punta a punta.',
+      'Desarrollé sitios y landings en producción para KOS Coffee Sport, Pablo Joel Mederos, Jacobo Ortiz Inmobiliaria y Megamadera.',
     ],
     tags: ['React', 'Next.js', 'Python', 'FastAPI'],
   },
