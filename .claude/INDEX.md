@@ -59,3 +59,19 @@
 - [2026-12-04] [opencode] → .claude/contexto_contenido.md — Documenté portrait y sus recetas de edición.
 - [2026-12-04] [opencode] → .claude/estado_del_sistema.md — Actualicé build y conteo de CSS.
 - [2026-12-04] [opencode] → .claude/skills/web-contenido/SKILL.md — Actualicé líneas y el asset del retrato.
+- [2026-12-04] [opencode] → public/cv/Luciano_Greco_Desarrollador.docx — Sumé RAG, MCP, la Tecnicatura y el contacto actualizado al CV editable.
+- [2026-12-04] [opencode] → public/cv/Luciano_Greco_Desarrollador.pdf — Regeneré el PDF en dos páginas con RAG, MCP, Tecnicatura y enlaces.
+- [2026-12-04] [opencode] → workspace/RESPUESTA_VALERIA.md — Redacté la respuesta final para Valeria con RAG/MCP, SSR, B2 y USD 35/h.
+- [2026-12-05] [opencode] → .claude/reportes/qa-ui-2026-12-05.md — Escribí el reporte de QA visual desktop/mobile: 53/53 chequeos OK, sin errores de consola ni enlaces rotos.
+- [2026-12-05] [opencode] → workspace/PLANES/01_WEB_PLAN_IMPLEMENTACION.md — Cerré WEB-001 como IMPLEMENTADO vía cola.py.
+- [2026-12-05] [opencode] → workspace/PLANES/00_TABLERO_ESTADO.md — Actualicé la fila de WEB-001 y el snapshot al 2026-12-05.
+- [2026-12-05] [opencode] → .claude/orquestador/PREGUNTAS_ABIERTAS.md — Marqué WEB-Q3 como RESPONDIDA: se mantienen las fichas de auditoría.
+- [2026-12-05] [opencode] → .claude/orquestador/RESPUESTAS_AL_BRIEF.md — Registré D14 con la decisión sobre WEB-Q3.
+- [2026-12-05] [opencode] → .claude/reportes/auditoria-a11y-seo-2026-12-05.md — Escribí la auditoría a11y/SEO: axe sin violaciones, 3 hallazgos menores y 3 recomendaciones.
+- [2026-12-05] [opencode] → workspace/PLANES/01_WEB_PLAN_IMPLEMENTACION.md — Cerré WEB-002 como IMPLEMENTADO vía cola.py.
+- [2026-12-05] [opencode] → workspace/PLANES/00_TABLERO_ESTADO.md — Actualicé la fila de WEB-002.
+- [2026-12-05] [opencode] → src/components/Hero.tsx — Saqué el pre decorativo del orden de Tab y convertí los chips de tecnologías en una lista ul/li.
+- [2026-12-05] [opencode] → src/components/Education.tsx — Portaleé el modal de certificados a body y aislé main, footer y header con inert al abrirlo.
+- [2026-12-05] [opencode] → .claude/reportes/fix-a11y-2026-12-05.md — Escribí el reporte de verificación de WEB-003: 15/15 chequeos OK y axe sin violaciones.
+- [2026-12-05] [opencode] → workspace/PLANES/01_WEB_PLAN_IMPLEMENTACION.md — Agregué la ficha WEB-003 y la cerré como IMPLEMENTADO vía cola.py.
+- [2026-12-05] [opencode] → workspace/PLANES/00_TABLERO_ESTADO.md — Agregué la fila de WEB-003 como IMPLEMENTADO.

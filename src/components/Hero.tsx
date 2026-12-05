@@ -121,7 +121,7 @@ export function Hero() {
                 LinkedIn
               </a>
             </div>
-            <div className="hero__stack" aria-label="Tecnologías principales">
+            <ul className="hero__stack" aria-label="Tecnologías principales">
               {[
                 'React',
                 'Next.js',
@@ -132,11 +132,11 @@ export function Hero() {
                 'Spring Boot',
                 'SQL',
               ].map((tech) => (
-                <span className="chip" key={tech}>
+                <li className="chip" key={tech}>
                   {tech}
-                </span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
           <div className="hero__visual">
@@ -164,7 +164,7 @@ export function Hero() {
                   online
                 </span>
               </div>
-              <pre className="code-card__body">
+              <pre className="code-card__body" tabIndex={-1}>
                 <code>
                   {codeLines.map((line, lineIndex) => (
                     <span className="code-line" key={lineIndex}>

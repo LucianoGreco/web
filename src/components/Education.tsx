@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Award, ExternalLink, GraduationCap, X } from 'lucide-react'
 import {
   certifications,
@@ -53,9 +54,17 @@ function CertificateModal({
       }
     }
 
+    const inertTargets = [
+      document.getElementById('contenido'),
+      document.querySelector<HTMLElement>('.footer'),
+      document.querySelector<HTMLElement>('.navbar'),
+    ].filter((element): element is HTMLElement => element !== null)
+    const inertBefore = inertTargets.map((element) => element.hasAttribute('inert'))
+
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     document.addEventListener('keydown', onKeyDown)
+    inertTargets.forEach((element) => element.setAttribute('inert', ''))
     panelRef.current
       ?.querySelector<HTMLElement>('.modal__close')
       ?.focus()
@@ -63,6 +72,9 @@ function CertificateModal({
     return () => {
       document.body.style.overflow = previousOverflow
       document.removeEventListener('keydown', onKeyDown)
+      inertTargets.forEach((element, index) => {
+        if (!inertBefore[index]) element.removeAttribute('inert')
+      })
       previousFocus.current?.focus()
     }
   }, [onClose])
@@ -181,9 +193,12 @@ export function Education() {
         </div>
       </div>
 
-      {activeCert ? (
-        <CertificateModal cert={activeCert} onClose={closeModal} />
-      ) : null}
+      {activeCert
+        ? createPortal(
+            <CertificateModal cert={activeCert} onClose={closeModal} />,
+            document.body,
+          )
+        : null}
     </section>
   )
 }
