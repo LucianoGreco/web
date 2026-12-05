@@ -6,7 +6,7 @@
 | Ficha / área | Framework | Estado | Prioridad | Dueño | Notas |
 |---|---|---|---|---|---|
 | Instalación del entorno | `.claude/` | ✅ IMPLEMENTADO | P0 | Orquestador | Documentos, hooks, cola, agentes, commands, skills, MCP, CI y smoke tests |
-| `P0-CI` | CI | ⏳ PENDIENTE | P0 | Humano / orquestador | Workflow creado; falta push para el primer run real |
+| `P0-CI` | CI | ✅ IMPLEMENTADO | P0 | Humano / orquestador | Workflow verde en `main` (run 47566113534); configuración de gitleaks corregida |
 | `WEB-001` | QA UI | ✅ IMPLEMENTADO | P1 | opencode | 53/53 chequeos OK; reporte `.claude/reportes/qa-ui-2026-12-05.md` |
 | `WEB-002` | A11Y/SEO | ✅ IMPLEMENTADO | P1 | opencode | axe sin violaciones; 3 hallazgos menores; reporte `.claude/reportes/auditoria-a11y-seo-2026-12-05.md` |
 | `WEB-003` | A11Y | ✅ IMPLEMENTADO | P1 | opencode | 15/15 chequeos OK; axe sin violaciones; reporte `.claude/reportes/fix-a11y-2026-12-05.md` |

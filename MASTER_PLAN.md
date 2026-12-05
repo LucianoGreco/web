@@ -1,6 +1,6 @@
 ---
 proyecto: Portafolio Luciano Greco
-actualizado: 2026-12-02
+actualizado: 2026-12-05
 proxima_revision: 2026-12-16
 cadencia: quincenal
 fuente_de_verdad: este archivo §3
@@ -22,7 +22,7 @@ fuente_de_verdad: este archivo §3
 
 ## 2. Revisión
 
-- Última revisión: **2026-12-02** (instalación del entorno).
+- Última revisión: **2026-12-05** (cierre de CI, QA y A11Y).
 - Próxima revisión: **2026-12-16** (quincenal).
 - En cada revisión: cerrar lo cumplido, re-priorizar y anotar una línea en `.claude/INDEX.md`.
 - No cambiar prioridades sin origen: pedido del usuario, ficha aprobada o incidente medido.
@@ -33,9 +33,9 @@ fuente_de_verdad: este archivo §3
 |---|---|---|---|---|
 | `P0-BUILD` | P0 | ✅ Cumplido (2026-12-02) | Cualquier sesión | `npm run lint` y `npm run build` pasan sin errores |
 | `P0-INDEX` | P0 | ✅ Cumplido (2026-12-02) | Orquestador / humano | Hooks instalados y primera tarea cerrada con línea de INDEX |
-| `P0-CI` | P0 | 🟡 Pendiente de push | Humano / orquestador | El workflow de GitHub Actions corre verde en `main` |
-| `P1-QA-UI` | P1 | 🔵 Pendiente | Orquestador | Reporte `qa-ui-2026-12-02.md` con desktop 1280×720 y mobile 375×812, sin enlaces rotos |
-| `P1-A11Y-SEO` | P1 | 🔵 Pendiente | Orquestador | Reporte de accesibilidad/SEO con hallazgos priorizados y metadatos consistentes |
+| `P0-CI` | P0 | ✅ Cumplido (2026-12-05) | Humano / orquestador | El workflow de GitHub Actions corre verde en `main` |
+| `P1-QA-UI` | P1 | ✅ Cumplido (2026-12-05) | Orquestador | Reporte `qa-ui-2026-12-05.md` con desktop 1280×720 y mobile 375×812, sin enlaces rotos |
+| `P1-A11Y-SEO` | P1 | ✅ Cumplido (2026-12-05) | Orquestador | Reporte `auditoria-a11y-seo-2026-12-05.md` con hallazgos priorizados y metadatos consistentes |
 | `P2-CSS-SPLIT` | P2 | 🔵 Propuesto | Humano / orquestador | Ficha aprobada que evalúe partir `index.css` sin regresiones visuales |
 | `P2-TESTS` | P2 | 🔵 Propuesto | Humano | Decisión sobre suite mínima (ver `PREGUNTAS_ABIERTAS.md`); si se aprueba, ficha con alcance |
 

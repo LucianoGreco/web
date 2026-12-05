@@ -88,3 +88,6 @@
 - [2026-12-05] [opencode] → CLAUDE.md — Versioné la guía raíz del proyecto.
 - [2026-12-05] [opencode] → MASTER_PLAN.md — Versioné el plan maestro.
 - [2026-12-05] [opencode] → TEAM.md — Versioné la guía de roles.
+- [2026-12-05] [opencode] → .github/workflows/ci.yml — Corregí el secret scan para usar .gitleaks.toml vía GITLEAKS_CONFIG.
+- [2026-12-05] [opencode] → workspace/PLANES/00_TABLERO_ESTADO.md — Marqué P0-CI como IMPLEMENTADO tras el primer run verde.
+- [2026-12-05] [opencode] → MASTER_PLAN.md — Cerré P0-CI, P1-QA-UI y P1-A11Y-SEO como cumplidos.
