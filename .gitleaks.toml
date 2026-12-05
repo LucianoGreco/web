@@ -1,0 +1,17 @@
+title = "Portafolio Luciano Greco"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Rutas generadas, binarias o de documentacion que no son secretos"
+paths = [
+  '''package-lock\.json''',
+  '''dist/''',
+  '''node_modules/''',
+  '''public/certificaciones/''',
+  '''public/og-image\.png''',
+  '''public/apple-touch-icon\.png''',
+  '''\.claude/reportes/''',
+  '''\.claude/orquestador/estado\.json'''
+]

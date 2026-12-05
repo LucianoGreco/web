@@ -1,0 +1,8 @@
+# Falsos positivos documentados de gitleaks.
+#
+# Formato: <commit>:<archivo>:<regla>:<línea>
+# Agregar una línea por hallazgo revisado, con el motivo en un comentario arriba.
+# Si un hallazgo es un secreto real: rotar la clave y sacarla del repo; NO agregarla acá.
+#
+# Ejemplo:
+# 0000000000000000000000000000000000000000:src/ejemplo.ts:generic-api-key:12

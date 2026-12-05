@@ -75,3 +75,16 @@
 - [2026-12-05] [opencode] → .claude/reportes/fix-a11y-2026-12-05.md — Escribí el reporte de verificación de WEB-003: 15/15 chequeos OK y axe sin violaciones.
 - [2026-12-05] [opencode] → workspace/PLANES/01_WEB_PLAN_IMPLEMENTACION.md — Agregué la ficha WEB-003 y la cerré como IMPLEMENTADO vía cola.py.
 - [2026-12-05] [opencode] → workspace/PLANES/00_TABLERO_ESTADO.md — Agregué la fila de WEB-003 como IMPLEMENTADO.
+- [2026-12-05] [opencode] → .github/workflows/ci.yml — Agregué el workflow de CI con lint, build y secret scan.
+- [2026-12-05] [opencode] → .gitignore — Amplié las exclusiones para secretos, estado local y artefactos.
+- [2026-12-05] [opencode] → package.json — Agregué @playwright/mcp al entorno local.
+- [2026-12-05] [opencode] → package-lock.json — Actualicé el lockfile con @playwright/mcp.
+- [2026-12-05] [opencode] → .claude/settings.json — Versioné la configuración base del entorno de agentes.
+- [2026-12-05] [opencode] → .gitleaks.toml — Versioné la configuración del secret scan.
+- [2026-12-05] [opencode] → .mcp.json — Versioné la configuración del MCP de Playwright.
+- [2026-12-05] [opencode] → public/cv/Luciano_Greco_Desarrollador.pdf — Incluí el PDF actualizado de la sesión anterior.
+- [2026-12-05] [opencode] → public/cv/Luciano_Greco_Desarrollador.docx — Incluí el DOCX actualizado de la sesión anterior.
+- [2026-12-05] [opencode] → workspace/RESPUESTA_VALERIA.md — Incluí la respuesta a Valeria de la sesión anterior.
+- [2026-12-05] [opencode] → CLAUDE.md — Versioné la guía raíz del proyecto.
+- [2026-12-05] [opencode] → MASTER_PLAN.md — Versioné el plan maestro.
+- [2026-12-05] [opencode] → TEAM.md — Versioné la guía de roles.

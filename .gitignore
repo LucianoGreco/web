@@ -26,3 +26,28 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+.vercel
+
+# Entorno de construcción — secretos y config local
+.env
+.env.*
+!.env.example
+*.db
+*.db-shm
+*.db-wal
+.claude/settings.local.json
+.claude/orquestador/estado.json
+.claude/orquestador/estado.json.tmp
+.claude/hooks/__pycache__/
+.claude/orquestador/__pycache__/
+
+# Artefactos de herramientas
+graphify-out/
+.playwright-mcp/
+playwright-report/
+test-results/
+build/
+__pycache__/
+*.pyc
+.pytest_cache/
