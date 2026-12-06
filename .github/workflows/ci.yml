@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   build:
-    name: Lint y build
+    name: Lint, build y test
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -29,8 +29,8 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      - name: Build
-        run: npm run build
+      - name: Build y test
+        run: npm test
 
   secret-scan:
     name: Secret scan

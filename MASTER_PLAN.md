@@ -37,7 +37,7 @@ fuente_de_verdad: este archivo §3
 | `P1-QA-UI` | P1 | ✅ Cumplido (2026-12-05) | Orquestador | Reporte `qa-ui-2026-12-05.md` con desktop 1280×720 y mobile 375×812, sin enlaces rotos |
 | `P1-A11Y-SEO` | P1 | ✅ Cumplido (2026-12-05) | Orquestador | Reporte `auditoria-a11y-seo-2026-12-05.md` con hallazgos priorizados y metadatos consistentes |
 | `P2-CSS-SPLIT` | P2 | 🔵 Propuesto | Humano / orquestador | Ficha aprobada que evalúe partir `index.css` sin regresiones visuales |
-| `P2-TESTS` | P2 | 🔵 Propuesto | Humano | Decisión sobre suite mínima (ver `PREGUNTAS_ABIERTAS.md`); si se aprueba, ficha con alcance |
+| `P2-TESTS` | P2 | ✅ Cumplido (2026-12-05) | opencode | Ficha `WEB-004`: 5 smoke tests Playwright verdes en local; `npm test` integrado a CI |
 
 ## 4. Enlaces
 

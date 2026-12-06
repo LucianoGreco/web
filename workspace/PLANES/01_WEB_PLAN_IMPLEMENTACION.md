@@ -94,10 +94,34 @@ parada de Tab, `aria-prohibited-attr` no debe aparecer, el fondo debe quedar `in
 cerrar con `Escape` devolviendo el foco a la tarjeta. Reporte en
 `.claude/reportes/fix-a11y-2026-12-05.md`.
 
+## WEB-004 — Smoke tests con Playwright
+
+Estado: IMPLEMENTADO (2026-12-05)
+**Prioridad:** Baja · Esfuerzo: S
+**Archivos:** `tests/smoke.test.mjs`, `package.json`, `.github/workflows/ci.yml`, `.claude/reportes/smoke-tests-2026-12-05.md`
+**Dependencias:** ninguna (decisión D15 sobre WEB-Q1)
+
+### Contexto
+
+No hay red automática contra enlaces rotos, secciones faltantes o metadatos desincronizados. El
+usuario aprobó Playwright smoke con 3–5 casos y sin tests unitarios. `playwright` ya es
+devDependency; no se agregan paquetes nuevos.
+
+### Cambios
+
+1. `tests/smoke.test.mjs`: 5 casos con `node:test` + `playwright`: carga y secciones, anclas del
+   menú, enlaces internos/externos, metadatos SEO, menú móvil y modal.
+2. `package.json`: `pretest` (build) y `test` (`node --test`), sin dependencias nuevas.
+3. `.github/workflows/ci.yml`: el paso de build pasa a `npm test`, que construye vía `pretest`.
+4. Reporte de la corrida local y en CI.
+
+### Verificación
+
+`npm test` verde en local y en CI; `npm run lint` sigue verde.
+
 ## Backlog propuesto (no son fichas todavía)
 
-- **P2-CSS-SPLIT:** evaluar partir `src/index.css` (1.987 líneas no vacías) en capas sin regresiones.
+- **P2-CSS-SPLIT:** evaluar partir `src/index.css` (2.340 líneas no vacías) en capas sin regresiones.
   Requiere ficha aprobada y verificación visual completa.
-- **P2-TESTS:** decidir suite mínima (ver `PREGUNTAS_ABIERTAS.md` WEB-Q1). Si se aprueba, crear ficha
-  con alcance, dependencias y comando de test.
+- **P2-TESTS:** aprobado; la ficha es `WEB-004`.
 - **P2-DEPLOY:** verificar producción después del próximo deploy y comparar con preview.

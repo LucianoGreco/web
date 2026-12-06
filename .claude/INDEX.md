@@ -91,3 +91,13 @@
 - [2026-12-05] [opencode] → .github/workflows/ci.yml — Corregí el secret scan para usar .gitleaks.toml vía GITLEAKS_CONFIG.
 - [2026-12-05] [opencode] → workspace/PLANES/00_TABLERO_ESTADO.md — Marqué P0-CI como IMPLEMENTADO tras el primer run verde.
 - [2026-12-05] [opencode] → MASTER_PLAN.md — Cerré P0-CI, P1-QA-UI y P1-A11Y-SEO como cumplidos.
+- [2026-12-05] [opencode] → tests/smoke.test.mjs — Agregué 5 smoke tests con node:test y Playwright: carga, anclas, enlaces, SEO y mobile/modal.
+- [2026-12-05] [opencode] → package.json — Agregué pretest (build) y test (node --test tests/smoke.test.mjs).
+- [2026-12-05] [opencode] → .github/workflows/ci.yml — El paso de build ahora corre npm test, que construye y ejecuta los smoke tests.
+- [2026-12-05] [opencode] → .claude/reportes/smoke-tests-2026-12-05.md — Escribí el reporte de los 5 smoke tests: 5/5 OK en 9,1 s.
+- [2026-12-05] [opencode] → workspace/PLANES/01_WEB_PLAN_IMPLEMENTACION.md — Agregué la ficha WEB-004 para los smoke tests y la reservé.
+- [2026-12-05] [opencode] → .claude/orquestador/PREGUNTAS_ABIERTAS.md — Respondí WEB-Q1 (Playwright smoke) y WEB-Q2 (mantener ask real).
+- [2026-12-05] [opencode] → .claude/orquestador/RESPUESTAS_AL_BRIEF.md — Registré D15 (tests) y D16 (auto-confirmación).
+- [2026-12-05] [opencode] → workspace/PLANES/01_WEB_PLAN_IMPLEMENTACION.md — Cerré WEB-004 como IMPLEMENTADO vía cola.py.
+- [2026-12-05] [opencode] → workspace/PLANES/00_TABLERO_ESTADO.md — Actualicé la fila de WEB-004 y marqué P2-TESTS como implementado.
+- [2026-12-05] [opencode] → MASTER_PLAN.md — Cerré P2-TESTS como cumplido con la ficha WEB-004.

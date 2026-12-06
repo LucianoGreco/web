@@ -95,5 +95,18 @@
 
 - **Decisión (usuario, 2026-12-05):** mantener `WEB-001` y `WEB-002` en la cola y ejecutarlas
   (opción 1).
-- **Consecuencia:** `WEB-001` se ejecutó y cerró el 2026-12-05 con reporte
-  `.claude/reportes/qa-ui-2026-12-05.md`; `WEB-002` sigue aprobada para la próxima sesión.
+- **Consecuencia:** `WEB-001` y `WEB-002` se ejecutaron y cerraron el 2026-12-05 con reportes
+  `.claude/reportes/qa-ui-2026-12-05.md` y `.claude/reportes/auditoria-a11y-seo-2026-12-05.md`.
+
+## D15 — WEB-Q1 (suite mínima de tests)
+
+- **Decisión (usuario, 2026-12-05):** opción 2 — agregar Playwright smoke con 3–5 casos (carga,
+  secciones, enlaces y metadatos SEO), sin tests unitarios.
+- **Consecuencia:** se creará la ficha `WEB-004` con alcance y comando de test; la suite corre
+  contra el build de preview. No se agregan Vitest ni Testing Library.
+
+## D16 — WEB-Q2 (auto-confirmación del guard)
+
+- **Decisión (usuario, 2026-12-05):** opción 1 — mantener el `ask` real para commit, push y
+  `git add -A`; no se define `PORTAFOLIO_GUARD_AUTO_OK`.
+- **Consecuencia:** cada commit y push sigue esperando confirmación humana; los `deny` no cambian.

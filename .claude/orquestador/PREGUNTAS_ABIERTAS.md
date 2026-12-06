@@ -7,7 +7,7 @@
 
 ## WEB-Q1 — ¿Agregar una suite mínima de tests automatizados?
 
-Estado: ABIERTA
+Estado: RESPONDIDA (2026-12-05)
 Origen: instalación 2026-12-02 · `MASTER_PLAN.md` P2-TESTS
 Contexto: hoy no existe script `test` ni carpeta `tests/` (medido en `package.json:6`). La
 verificación es `npm run lint` y `npm run build` más revisión visual. Una suite mínima podría ser
@@ -20,10 +20,12 @@ Recomendación: opción 2 cuando se apruebe una ficha; evita dependencias de tes
 casi presentacional.
 Impacto si no se decide: el pipeline sigue sin red automática contra enlaces rotos o metadatos
 desincronizados.
+Decisión: opción 2 — Playwright smoke (3–5 casos), sin tests unitarios. Se creará la ficha
+`WEB-004` con alcance y comando de test; ver D15 en `RESPUESTAS_AL_BRIEF.md`.
 
 ## WEB-Q2 — ¿Activar la auto-confirmación de los comandos «ask»?
 
-Estado: ABIERTA
+Estado: RESPONDIDA (2026-12-05)
 Origen: instalación 2026-12-02 · `guard_comandos.py`
 Contexto: el guard deja `git commit`, `git push`, `git add -A` y operaciones similares en `ask`
 (confirmación humana). La auto-confirmación está apagada por defecto; se activa con
@@ -34,6 +36,8 @@ Opciones:
 3. Activar auto-confirmación global (no recomendado: los `deny` siguen, pero se pierde el freno
    humano en commit/push).
 Recomendación: opción 1. Si se activa, dejar traza en el motivo y documentarlo.
+Decisión: opción 1 — se mantiene el `ask` real; no se define
+`PORTAFOLIO_GUARD_AUTO_OK`. Ver D16 en `RESPUESTAS_AL_BRIEF.md`.
 
 ## WEB-Q3 — ¿Mantener las fichas WEB-001 y WEB-002 en la cola?
 

@@ -10,8 +10,9 @@
 | `WEB-001` | QA UI | ✅ IMPLEMENTADO | P1 | opencode | 53/53 chequeos OK; reporte `.claude/reportes/qa-ui-2026-12-05.md` |
 | `WEB-002` | A11Y/SEO | ✅ IMPLEMENTADO | P1 | opencode | axe sin violaciones; 3 hallazgos menores; reporte `.claude/reportes/auditoria-a11y-seo-2026-12-05.md` |
 | `WEB-003` | A11Y | ✅ IMPLEMENTADO | P1 | opencode | 15/15 chequeos OK; axe sin violaciones; reporte `.claude/reportes/fix-a11y-2026-12-05.md` |
+| `WEB-004` | Testing | ✅ IMPLEMENTADO | P2 | opencode | 5/5 smoke tests Playwright en 7,1 s; lint sin errores; reporte `.claude/reportes/smoke-tests-2026-12-05.md` |
 | `P2-CSS-SPLIT` | Estilos | 🔵 PROPUESTO | P2 | Humano | Requiere ficha antes de tocar `index.css` |
-| `P2-TESTS` | Testing | 🔵 PROPUESTO | P2 | Humano | Ver `PREGUNTAS_ABIERTAS.md` WEB-Q1 |
+| `P2-TESTS` | Testing | ✅ IMPLEMENTADO | P2 | opencode | Ejecutado como `WEB-004` |
 
 ## Reglas
 
