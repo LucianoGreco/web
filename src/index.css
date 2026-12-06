@@ -1401,6 +1401,7 @@ ul {
 .project-visual__shot {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top;

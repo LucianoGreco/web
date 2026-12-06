@@ -101,3 +101,4 @@
 - [2026-12-05] [opencode] → workspace/PLANES/01_WEB_PLAN_IMPLEMENTACION.md — Cerré WEB-004 como IMPLEMENTADO vía cola.py.
 - [2026-12-05] [opencode] → workspace/PLANES/00_TABLERO_ESTADO.md — Actualicé la fila de WEB-004 y marqué P2-TESTS como implementado.
 - [2026-12-05] [opencode] → MASTER_PLAN.md — Cerré P2-TESTS como cumplido con la ficha WEB-004.
+- [2026-12-06] [opencode] → src/index.css — Corregí la altura de la captura de Ferreluc para que la tarjeta destacada no se estire y mantenga un tamaño consistente.
